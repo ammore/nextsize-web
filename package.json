@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "npm run build && aws s3 sync out s3://ammore-site-nextsize-clothing-473320741315 --delete --profile personal && aws cloudfront create-invalidation --distribution-id E321CY6QW6S04B --paths '/*' --profile personal"
   },
   "dependencies": {
     "next": "16.2.3",
